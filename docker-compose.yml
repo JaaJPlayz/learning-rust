@@ -1,0 +1,26 @@
+services:
+  # Build and run the release binary: docker compose up --build
+  app:
+    build:
+      context: .
+      target: runtime
+
+  # Interactive playground with live source mounting and cached cargo artifacts:
+  # docker compose --profile dev run --rm playground
+  playground:
+    profiles: ["dev"]
+    build:
+      context: .
+      target: builder
+    working_dir: /app
+    volumes:
+      - .:/app
+      - cargo-target:/app/target
+      - cargo-registry:/usr/local/cargo/registry
+    stdin_open: true
+    tty: true
+    command: ["bash"]
+
+volumes:
+  cargo-target:
+  cargo-registry:
