@@ -1,14 +1,38 @@
 use rand::RngExt;
 
 fn main() {
-    money_game();
+    // money_game();
+    // mult_table();
+    // println!("{:?}", sumup(10000));
 }
+
+#[expect(dead_code, reason = "Already tested this before")]
+fn mult_table() {
+    for i in 1..=10 {
+        for j in 1..=10 {
+            println!("{} * {} = {}", i, j, i * j);
+        }
+        println!("{}", "-".repeat(20) );
+    }
+}
+
+
+#[expect(dead_code, reason = "Already tested this before")]
+fn sumup(target: i32) -> i32 {
+    let mut sum: i32 = 0;
+    for i in 0..=target {
+        sum += i
+    }
+
+    sum
+} 
 
 struct Player {
     coins: u8,
     name: &'static str,
 }
 
+#[expect(dead_code, reason = "Already tested this before")]
 fn money_game() {
     let mut rng = rand::rng();
     let mut players = [
